@@ -1,427 +1,1151 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sriram D — Data Science &amp; Wrangling Portfolio</title>
-  <meta name="description" content="Portfolio of Sriram D, Integrated MSc in Data Science student — ML &amp; Analytics Intern, data wrangling projects, database-driven apps, and multi-platform web deployments.">
+  <title>Sriram D — Data Science, ML &amp; AI Portfolio</title>
+  <meta name="description" content="Portfolio of Sriram D, Integrated MSc in Data Science student — ex-ML &amp; Analytics Intern building predictive ML systems, Agentic AI workflows, and database-driven apps.">
+  <meta property="og:title" content="Sriram D — Data Science, ML &amp; AI Portfolio">
+  <meta property="og:description" content="Integrated MSc in Data Science student building predictive ML systems, Agentic AI workflows, and analytics platforms.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sriii27.github.io/sriram_portfolio/">
+  <meta property="og:image" content="assets/sriram-gta-portrait.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sriram D — Data Science, ML &amp; AI Portfolio">
+  <meta name="twitter:description" content="Predictive ML, Agentic AI &amp; analytics portfolio of Sriram D.">
+  <meta name="twitter:image" content="assets/sriram-gta-portrait.jpg">
+  <meta name="theme-color" content="#1A1818">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231A1818'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='28' fill='%23E8E4E0' letter-spacing='-1'%3ESD%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <span class="brand-mark" aria-hidden="true">SD</span>
-        <span>Sriram D</span>
-      </a>
+  <!-- Fixed Header -->
+  <header class="hdr" id="site-header">
+    <div class="hdr__inner">
       <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
         <span></span>
         <span></span>
       </button>
-      <nav id="primary-nav" class="nav-links" aria-label="Primary">
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#explorer">Format Lab</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
-        <a href="#deployments">Deployments</a>
+
+      <nav id="primary-nav" class="hdr__nav" aria-label="Primary">
+        <a href="#home" class="is-active" data-nav="home">Home</a>
+        <a href="#works" data-nav="works">Work</a>
+        <a href="#about" data-nav="about">My story</a>
+        <a href="#skills" data-nav="skills">Skills</a>
+        <a href="#contact-footer" data-nav="contact-footer">Contact</a>
       </nav>
+
+      <div class="hdr__right">
+        <div class="chip clock" aria-label="Local time in India">
+          <span class="clock__label">Local time</span>
+          <strong class="clock__time" id="local-time">--:--</strong>
+          <span class="clock__sep" aria-hidden="true">·</span>
+          <span class="clock__date" id="local-date">India</span>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Integrated MSc in Data Science · Amrita Vishwa Vidyapeetham</p>
-          <h1>Turning messy data into clear, actionable systems.</h1>
-          <p class="lead">
-            I'm <strong>Sriram D</strong>, a Data Science undergraduate with strong foundations in
-            Python, SQL, and data analysis. I enjoy wrangling real-world datasets, building
-            database-driven applications, visualizing insights, and exploring machine learning and
-            financial data analysis.
-          </p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">Explore Projects</a>
-            <a href="mailto:mrsriram2k05@gmail.com" class="btn btn-secondary">Get in Touch</a>
+  <!-- Hanging Braided Pull-Cord Theme Switch (direct child of body so fixed positioning never clips) -->
+  <div class="cord-wrap" id="cord-wrap">
+    <button
+      type="button"
+      class="cord-handle-hit"
+      id="cord-toggle"
+      aria-label="Pull cord to switch between dark and light mode"
+      title="Pull or click to toggle dark / light mode"
+    >
+      <svg class="cord-svg" viewBox="0 0 80 220" width="80" height="220" aria-hidden="true">
+        <defs>
+          <linearGradient id="woodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e1c19a"/>
+            <stop offset="45%" stop-color="#9c704a"/>
+            <stop offset="100%" stop-color="#4e3422"/>
+          </linearGradient>
+        </defs>
+        <!-- Tiny brass ceiling eyelet -->
+        <rect x="33" y="0" width="14" height="5" rx="2.5" fill="#c9a876"/>
+        <!-- Braided cord (no SVG objectBoundingBox filter so vertical width=0 never clips!) -->
+        <path id="cord-line" d="M 40 3 Q 40 70 40 132" stroke="currentColor" stroke-width="2.6" stroke-dasharray="5 3" stroke-linecap="round" fill="none"/>
+        <g id="cord-knob" transform="translate(40, 132)">
+          <ellipse cx="0" cy="4" rx="5.8" ry="3.8" fill="#dfc097"/>
+          <path d="M -6.2 4 C -10.5 14 -12 27 -7.8 36 C -4.2 43 4.2 43 7.8 36 C 12 27 10.5 14 6.2 4 Z" fill="url(#woodGrad)" stroke="#3e2718" stroke-width="0.9"/>
+          <ellipse cx="-2.6" cy="18" rx="1.9" ry="7" fill="#fff" opacity="0.28"/>
+          <circle cx="0" cy="37" r="2.6" fill="#f3e7d5" opacity="0.82"/>
+        </g>
+      </svg>
+    </button>
+  </div>
+
+  <main id="main">
+    <!-- 1. Hero Plane (rounded bottom floating over Doors) -->
+    <section id="home" class="hero">
+      <div class="shell hero__shell">
+        <div class="hero__grid">
+          <!-- Left Column -->
+          <div class="hero__copy">
+            <p class="eyebrow">
+              <span class="dot-ind"></span>
+              Integrated MSc in Data Science · Amrita
+            </p>
+
+            <h1 class="h1">
+              <span class="h1__bright">Hi, I'm Sriram.</span>
+              <span class="h1__dim">I am a</span>
+            </h1>
+
+            <!-- Signature Skeuomorphic Spiral Flip-Pad -->
+            <div class="flippad-wrap">
+              <button type="button" class="flippad" id="flippad" aria-label="Cycle role title">
+                <span class="flippad__rings" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </span>
+                <span class="flippad__stack" aria-hidden="true"></span>
+                <span class="flippad__sheet" id="flippad-sheet">
+                  <span class="flippad__meta">
+                    <span class="flippad__tag">ROLE · 2026</span>
+                    <span class="flippad__count" id="flippad-count">01 / 04</span>
+                  </span>
+                  <span class="flippad__role" id="flippad-role">ML &amp; Analytics Dev</span>
+                  <span class="flippad__sub" id="flippad-sub">Ex-Factorized Tech · Anomaly Ensemble</span>
+                </span>
+              </button>
+              <span class="flippad__hint">Tap pad to flip</span>
+            </div>
+
+            <p class="hero__lead">
+              Undergraduate turning messy real-world datasets into clear, database-driven systems,
+              interactive analytics, and predictive machine learning models.
+            </p>
+
+            <div class="cta-row">
+              <button type="button" class="btn btn--primary" data-open-contact>
+                <span>Get in touch</span>
+                <span class="btn__badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none">
+                    <path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+              <a href="#works" class="btn btn--outline">See my work</a>
+              <a href="assets/Sriram_D_Resume.docx" class="btn btn--outline" download="Sriram_D_Resume.docx">Resume ↓</a>
+            </div>
           </div>
-          <div class="contact-links" aria-label="Contact and profiles">
-            <a href="https://github.com/sriii27" target="_blank" rel="noopener noreferrer">github.com/sriii27 ↗</a>
-            <a href="https://linkedin.com/in/sriram" target="_blank" rel="noopener noreferrer">linkedin.com/in/sriram ↗</a>
-            <a href="mailto:mrsriram2k05@gmail.com">mrsriram2k05@gmail.com</a>
-            <span class="location-tag">Karaikudi, India</span>
+
+          <!-- Right Column: GTA San Andreas Style Portrait Card + Ability Card Trigger -->
+          <div class="hero__visual">
+            <div class="hero-portrait-card" id="hero-portrait-card" aria-label="Interactive stylized portrait of Sriram D" title="Hover to tilt · Click for sparks · Scroll to disintegrate & blast!">
+              <img
+                src="assets/sriram-gta-portrait.jpg"
+                alt="GTA San Andreas style cel-shaded portrait of Sriram D"
+                class="hero-portrait__img"
+                id="hero-portrait-img"
+              >
+              <div class="hero-portrait__top">
+                <span class="plate-label plate-label--chip">SRIRAM D · 2026</span>
+                <span class="plate-label plate-label--chip"><span class="live-dot"></span>AVAILABLE</span>
+              </div>
+              <div class="hero-portrait__scrim" aria-hidden="true"></div>
+              <div class="hero-portrait__foot">
+                <div class="hero-portrait__meta">
+                  <div>
+                    <span class="plate-stat__k">EX-INTERN</span>
+                    <span class="plate-stat__v">Factorized Tech</span>
+                  </div>
+                  <div>
+                    <span class="plate-stat__k">DEGREE</span>
+                    <span class="plate-stat__v">Int. MSc</span>
+                  </div>
+                </div>
+                <button type="button" class="ability-btn" id="open-ability" aria-haspopup="dialog">
+                  <span class="ability-btn__spark" aria-hidden="true">✦</span>
+                  <span>My ability card</span>
+                </button>
+              </div>
+            </div>
           </div>
-          <dl class="hero-meta">
-            <div>
-              <dt>Current Role</dt>
-              <dd>ML &amp; Analytics Intern</dd>
-            </div>
-            <div>
-              <dt>Education</dt>
-              <dd>Integrated MSc · 2023–2028</dd>
-            </div>
-            <div>
-              <dt>Hosting Assignment</dt>
-              <dd><span id="deployed-count">0</span> / 23 Live</dd>
-            </div>
-          </dl>
         </div>
 
-        <aside class="hero-card" aria-label="Sample data wrangling snippet">
-          <div class="card-bar">
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="card-title">wrangle_pipeline.py</span>
+        <!-- Bottom Micro-Bar -->
+        <div class="hero__foot">
+          <span class="hero__foot-item"><span class="live-dot"></span>AVAILABLE FOR WORK</span>
+          <span class="hero__foot-item hero__foot-center">KARAIKUDI · COIMBATORE, INDIA</span>
+          <a href="#works" class="hero__foot-item hero__foot-scroll">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Signature 4-Door Architectural Showcase -->
+    <section id="works" class="doors-sec">
+      <div class="doors-wall">
+        <div class="shell doors-shell">
+          <div class="doors-head">
+            <p class="eyebrow eyebrow--center">
+              <span class="dot-ind"></span>
+              Selected disciplines
+            </p>
+            <h2 class="doors-title">Insights live behind the doors</h2>
+            <p class="doors-sub">Hover a door to peek inside · Click any room to inspect projects</p>
           </div>
-          <pre class="code-block"><code><span class="tok-kw">import</span> pandas <span class="tok-kw">as</span> pd
 
-<span class="tok-cmt"># 1. Ingest semi-structured records</span>
-df = pd.json_normalize(raw_records)
+          <div class="doors-stage" id="doors-stage">
+            <!-- Dynamic Hover Preview Overlay -->
+            <div class="door-preview" id="door-preview" aria-hidden="true">
+              <p class="door-preview__eyebrow" id="dp-sub"></p>
+              <h3 class="door-preview__title" id="dp-title"></h3>
+              <p class="door-preview__desc" id="dp-desc"></p>
+              <ul class="door-preview__list" id="dp-list"></ul>
+            </div>
 
-<span class="tok-cmt"># 2. Clean numeric &amp; missing fields</span>
-df[<span class="tok-str">"salary"</span>] = pd.to_numeric(df[<span class="tok-str">"salary"</span>])
-df[<span class="tok-str">"skills"</span>] = df[<span class="tok-str">"skills"</span>].fillna(<span class="tok-str">""</span>)
+            <div class="doors-row" id="doors-row">
+              <!-- Door 1: Slate Navy -->
+              <button type="button" class="door-frame" data-door="ml" style="--door:#22304a; --door-edge:#1a253a;">
+                <span class="door-casing">
+                  <span class="door-room"></span>
+                  <span class="door-leaf">
+                    <span class="door-flutes"></span>
+                    <span class="door-plaque">PREDICTIVE ML</span>
+                    <span class="door-hardware">
+                      <span class="door-lever"></span>
+                      <span class="door-key"></span>
+                    </span>
+                    <span class="door-num">01</span>
+                  </span>
+                </span>
+              </button>
 
-<span class="tok-cmt"># 3. Export analysis-ready dataset</span>
-clean = df.dropna(subset=[<span class="tok-str">"rating"</span>])
-clean.to_csv(<span class="tok-str">"employees_clean.csv"</span>, index=<span class="tok-kw">False</span>)</code></pre>
-          <div class="card-footer">
-            <span class="status-pill">Static Build · Zero Dependencies</span>
+              <!-- Door 2: Plum / Aubergine -->
+              <button type="button" class="door-frame" data-door="agentic" style="--door:#4a3540; --door-edge:#3b2a33;">
+                <span class="door-casing">
+                  <span class="door-room"></span>
+                  <span class="door-leaf">
+                    <span class="door-flutes"></span>
+                    <span class="door-plaque">AGENTIC AI</span>
+                    <span class="door-hardware">
+                      <span class="door-lever"></span>
+                      <span class="door-key"></span>
+                    </span>
+                    <span class="door-num">02</span>
+                  </span>
+                </span>
+              </button>
+
+              <!-- Door 3: Sage / Olive -->
+              <button type="button" class="door-frame" data-door="data" style="--door:#7a8670; --door-edge:#626c5a;">
+                <span class="door-casing">
+                  <span class="door-room"></span>
+                  <span class="door-leaf">
+                    <span class="door-flutes"></span>
+                    <span class="door-plaque">DB &amp; NLP</span>
+                    <span class="door-hardware">
+                      <span class="door-lever"></span>
+                      <span class="door-key"></span>
+                    </span>
+                    <span class="door-num">03</span>
+                  </span>
+                </span>
+              </button>
+
+              <!-- Door 4: Terracotta / Burnt Sienna -->
+              <button type="button" class="door-frame" data-door="finance" style="--door:#a4552c; --door-edge:#864423;">
+                <span class="door-casing">
+                  <span class="door-room"></span>
+                  <span class="door-leaf">
+                    <span class="door-flutes"></span>
+                    <span class="door-plaque">ANALYTICS</span>
+                    <span class="door-hardware">
+                      <span class="door-lever"></span>
+                      <span class="door-key"></span>
+                    </span>
+                    <span class="door-num">04</span>
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architectural Baseboard + Floor -->
+        <div class="baseboard" aria-hidden="true"></div>
+        <div class="floor" aria-hidden="true"></div>
+      </div>
+
+      <!-- Complete Filterable Project Index right beneath the hallway -->
+      <div class="projects-band" id="projects">
+        <div class="shell">
+          <div class="section-bar">
+            <div>
+              <p class="eyebrow"><span class="dot-ind"></span>All Projects &amp; Labs</p>
+              <h2 class="sec-h2">Selected work index</h2>
+            </div>
+            <div class="filter-group" role="tablist" aria-label="Filter projects">
+              <button class="pill-filter is-active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+              <button class="pill-filter" type="button" data-filter="ml" role="tab" aria-selected="false">ML &amp; Apps</button>
+              <button class="pill-filter" type="button" data-filter="agentic" role="tab" aria-selected="false">Agentic AI</button>
+              <button class="pill-filter" type="button" data-filter="data" role="tab" aria-selected="false">DB &amp; NLP</button>
+              <button class="pill-filter" type="button" data-filter="wrangling" role="tab" aria-selected="false">Wrangling</button>
+            </div>
+          </div>
+
+          <div class="project-grid" id="project-grid">
+            <article class="p-card" data-category="ml" data-accent="navy">
+              <div class="p-card__top">
+                <span class="p-tag">ML &amp; App</span>
+                <span class="p-num">Featured</span>
+              </div>
+              <h3>GUARDIAN — Smart Maintenance System</h3>
+              <p>
+                End-to-end ML pipeline predicting industrial machine failures with 95%+ confidence
+                using XGBoost, handling 99:1 class imbalance via <code>scale_pos_weight</code> tuning.
+                Deployed with real-time risk scoring, SHAP explainability, fleet dashboard, and PDF
+                report generation.
+              </p>
+              <div class="p-card__foot">
+                <ul class="tech-chips">
+                  <li>Python</li><li>XGBoost</li><li>Streamlit</li><li>SHAP</li>
+                </ul>
+                <a class="p-link" href="https://github.com/Sriii27/Guardian" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </article>
+
+            <article class="p-card" data-category="ml" data-accent="navy">
+              <div class="p-card__top">
+                <span class="p-tag">ML &amp; App</span>
+                <span class="p-num">Project</span>
+              </div>
+              <h3>Telco Customer Churn Prediction</h3>
+              <p>
+                Machine learning project predicting telecom customer churn from demographic
+                details, account information, and service usage behavior to surface at-risk
+                subscribers and retention insights.
+              </p>
+              <div class="p-card__foot">
+                <ul class="tech-chips">
+                  <li>Python</li><li>Pandas</li><li>Machine Learning</li><li>EDA</li>
+                </ul>
+                <a class="p-link" href="https://github.com/Sriii27/telco-churn-prediction-ml-project-" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </article>
+
+            <article class="p-card" data-category="agentic" data-accent="plum">
+              <div class="p-card__top">
+                <span class="p-tag">Agentic AI</span>
+                <span class="p-num">Hackathon</span>
+              </div>
+              <h3>Guardian — Care Mediator</h3>
+              <p>
+                Healthcare insurance mediator platform built for the Agentic AI Hackathon, uniting
+                role-scoped views for Hospitals, Patients, and Insurers on a single shared case
+                record with CGHS-style rate checks, policy rule verification, and MCP agent tools.
+              </p>
+              <div class="p-card__foot">
+                <ul class="tech-chips">
+                  <li>Agentic AI</li><li>MCP</li><li>Multi-Role</li><li>Healthcare</li>
+                </ul>
+                <a class="p-link" href="https://github.com/Sriii27/care-mediator-platform" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </article>
+
+            <article class="p-card" data-category="ml" data-accent="terra">
+              <div class="p-card__top">
+                <span class="p-tag">Analytics</span>
+                <span class="p-num">Project</span>
+              </div>
+              <h3>Insurance Charges Prediction</h3>
+              <p>
+                Built a regression model to predict insurance charges using age, BMI, and smoking
+                status, evaluated with R² score and MSE. Paired with exploratory data analysis and
+                visualization using Pandas and Excel.
+              </p>
+              <ul class="tech-chips">
+                <li>Python</li><li>Pandas</li><li>Excel</li><li>Regression</li>
+              </ul>
+            </article>
+
+            <article class="p-card" data-category="wrangling" data-accent="plum">
+              <div class="p-card__top">
+                <span class="p-tag">Formats</span>
+                <span class="p-num">Lab 01</span>
+              </div>
+              <h3>CSV vs JSON vs XML &amp; Pandas</h3>
+              <p>
+                Side-by-side comparison parsing identical student datasets with Python's standard
+                libraries (<code>csv</code>, <code>json</code>, <code>xml.etree.ElementTree</code>)
+                versus Pandas, including nested JSON flattening with <code>json_normalize()</code>.
+              </p>
+              <ul class="tech-chips">
+                <li>Python</li><li>Pandas</li><li>ElementTree</li>
+              </ul>
+            </article>
+
+            <article class="p-card" data-category="wrangling" data-accent="plum">
+              <div class="p-card__top">
+                <span class="p-tag">Cleaning</span>
+                <span class="p-num">Lab 02</span>
+              </div>
+              <h3>Synthetic Employee Wrangling</h3>
+              <p>
+                Generates 30 employee records across CSV, JSON, and XML with injected missing
+                salaries and ratings plus multi-value skill lists to benchmark schema fidelity and
+                missing-value cleanup.
+              </p>
+              <ul class="tech-chips">
+                <li>CSV/JSON/XML</li><li>NumPy</li><li>Data Quality</li>
+              </ul>
+            </article>
+
+            <article class="p-card" data-category="wrangling" data-accent="plum">
+              <div class="p-card__top">
+                <span class="p-tag">Benchmark</span>
+                <span class="p-num">Lab 03</span>
+              </div>
+              <h3>Real-World Dataset Benchmark</h3>
+              <p>
+                Applies native Python and Pandas ingestion pipelines to messy public datasets
+                (WHO &amp; UNICEF tables) to compare inferred dtypes, empty-string handling, and
+                tabular coercion.
+              </p>
+              <ul class="tech-chips">
+                <li>WHO / UNICEF</li><li>dtype Audit</li><li>ETL</li>
+              </ul>
+            </article>
+
+            <article class="p-card" data-category="data" data-accent="sage">
+              <div class="p-card__top">
+                <span class="p-tag">DB &amp; NLP</span>
+                <span class="p-num">Coursework</span>
+              </div>
+              <h3>Databases &amp; Text Pipelines</h3>
+              <p>
+                Hands-on labs covering MongoDB and Cassandra NoSQL modeling, Python–MySQL &amp; AWS
+                database starters, and unstructured text preprocessing for sentiment analysis and
+                spam detection.
+              </p>
+              <ul class="tech-chips">
+                <li>MongoDB</li><li>Cassandra</li><li>MySQL</li><li>NLP</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Story & Timeline Section (Dot-Grid, Concentric Dial, Kinetic Year) -->
+    <section id="about" class="story">
+      <div class="story__glow story__glow--warm" aria-hidden="true"></div>
+      <div class="story__glow story__glow--cool" aria-hidden="true"></div>
+
+      <div class="shell story__grid">
+        <!-- Sticky Left Column -->
+        <aside class="story__aside">
+          <svg class="dial" id="story-dial" viewBox="0 0 420 420" aria-hidden="true">
+            <circle cx="210" cy="210" r="196" fill="none" stroke="currentColor" stroke-opacity="0.09" stroke-width="1"/>
+            <circle cx="210" cy="210" r="154" fill="none" stroke="currentColor" stroke-opacity="0.06" stroke-width="1"/>
+            <circle cx="210" cy="210" r="112" fill="none" stroke="currentColor" stroke-opacity="0.05" stroke-width="1" stroke-dasharray="3 7"/>
+            <g id="dial-ticks"></g>
+          </svg>
+
+          <div class="story__sticky-content">
+            <p class="eyebrow"><span class="dot-ind"></span>My story</p>
+            <h2 class="story__h">Let's go back in time.</h2>
+
+            <div class="year-counter" id="year-counter" aria-live="polite">2026</div>
+            <p class="year-range" id="year-range">JUN 2026 · COMPLETED</p>
+
+            <div class="story-progress">
+              <span class="story-progress__meta">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+                  <path d="M2.5 8a5.5 5.5 0 1 1 1.6 3.9M2.5 11.5V8H6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span id="chapter-counter">01 / 05</span>
+              </span>
+              <span class="story-progress__track">
+                <span class="story-progress__fill" id="chapter-bar"></span>
+              </span>
+            </div>
           </div>
         </aside>
-      </div>
-    </section>
 
-    <section id="experience" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Experience</p>
-            <h2>Hands-on Engineering &amp; Analytics</h2>
+        <!-- Scrolling Right Column -->
+        <div class="story__stream" id="story-stream">
+          <div class="spine" aria-hidden="true">
+            <span class="spine__fill" id="spine-fill"></span>
+            <span class="spine__node" id="spine-node"></span>
           </div>
-        </div>
 
-        <article class="exp-card">
-          <div class="exp-header">
-            <div>
-              <h3>ML &amp; Analytics Intern</h3>
-              <p class="exp-org">Factorized Technology Solutions Pvt. Ltd.</p>
-            </div>
-            <span class="exp-date">June 2026 – Present</span>
-          </div>
-          <ul class="exp-list">
-            <li>
-              Built the <strong>Smart Manufacturing Analytics Platform</strong> — a full-stack
-              AI-powered web app (React, FastAPI, MySQL) with real-time OEE monitoring, role-based
-              access, PDF report generation, and CSV exports.
-            </li>
-            <li>
-              Implemented a three-algorithm anomaly detection ensemble (Rolling Z-Score + IQR +
-              Isolation Forest) and <strong>VERA</strong>, an AI chat assistant powered by Groq LLM
-              for natural language queries over production data.
-            </li>
-          </ul>
-          <ul class="tech-list">
-            <li>React</li>
-            <li>FastAPI</li>
-            <li>MySQL</li>
-            <li>Isolation Forest</li>
-            <li>Groq LLM</li>
-            <li>CSV / PDF Exports</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section id="projects" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Selected Work</p>
-            <h2>Projects &amp; Data Wrangling Labs</h2>
-          </div>
-          <div class="filter-group" role="tablist" aria-label="Filter projects">
-            <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
-            <button class="filter-btn" type="button" data-filter="ml" role="tab" aria-selected="false">ML &amp; Apps</button>
-            <button class="filter-btn" type="button" data-filter="wrangling" role="tab" aria-selected="false">Wrangling</button>
-            <button class="filter-btn" type="button" data-filter="data" role="tab" aria-selected="false">DB &amp; NLP</button>
-          </div>
-        </div>
-
-        <div class="project-grid" id="project-grid">
-          <article class="project-card" data-category="ml">
-            <div class="project-top">
-              <span class="tag">ML &amp; App</span>
-              <span class="project-year">Featured</span>
-            </div>
-            <h3>GUARDIAN — Smart Maintenance System</h3>
-            <p>
-              End-to-end ML pipeline predicting industrial machine failures with 95%+ confidence
-              using XGBoost, handling 99:1 class imbalance via <code>scale_pos_weight</code> tuning.
-              Deployed with real-time risk scoring, SHAP explainability, fleet dashboard, and PDF
-              report generation.
-            </p>
-            <ul class="tech-list">
-              <li>Python</li>
-              <li>XGBoost</li>
-              <li>Streamlit</li>
-              <li>SHAP</li>
+          <article class="ch is-active" data-year="2026" data-range="JUN 2026 · COMPLETED" data-index="01 / 05">
+            <p class="ch__date">JUN 2026 · COMPLETED</p>
+            <h3 class="ch__t">ML &amp; Analytics Intern</h3>
+            <p class="ch__org">Factorized Technology Solutions Pvt. Ltd.</p>
+            <ul class="ch__list">
+              <li>Built the <strong>Smart Manufacturing Analytics Platform</strong> — a full-stack AI-powered web app (React, FastAPI, MySQL) with real-time OEE monitoring, role-based access, PDF report generation, and CSV exports.</li>
+              <li>Implemented a three-algorithm anomaly detection ensemble (Rolling Z-Score + IQR + Isolation Forest) and <strong>VERA</strong>, an AI chat assistant powered by Groq LLM for natural language queries over production data.</li>
+            </ul>
+            <ul class="tech-chips">
+              <li>React</li><li>FastAPI</li><li>MySQL</li><li>Isolation Forest</li><li>Groq LLM</li><li>CSV / PDF</li>
             </ul>
           </article>
 
-          <article class="project-card" data-category="ml">
-            <div class="project-top">
-              <span class="tag">Analytics</span>
-              <span class="project-year">Project</span>
-            </div>
-            <h3>Insurance Charges Prediction</h3>
-            <p>
-              Built a regression model to predict insurance charges using age, BMI, and smoking
-              status, evaluated with R² score and MSE. Paired with exploratory data analysis and
-              visualization using Pandas and Excel.
-            </p>
-            <ul class="tech-list">
-              <li>Python</li>
-              <li>Pandas</li>
-              <li>Excel</li>
-              <li>Regression</li>
+          <article class="ch" data-year="2025" data-range="2025 — 2026" data-index="02 / 05">
+            <p class="ch__date">2025 — 2026</p>
+            <h3 class="ch__t">Certifications, Simulations &amp; Hackathons</h3>
+            <p class="ch__org">IIT Kharagpur · British Airways · Deloitte · EY · Finlatics</p>
+            <ul class="ch__list">
+              <li>Earned <strong>NPTEL Cloud Computing (Elite)</strong> from IIT Kharagpur (Jul–Oct 2026, 61% score, 4 credits).</li>
+              <li>Completed virtual job simulations in <strong>Data Science (British Airways)</strong>, <strong>Data Analytics (Deloitte)</strong>, and <strong>Technology Risk (EY)</strong> on Forage.</li>
+              <li>Completed Finlatics <strong>Equity Markets</strong> &amp; <strong>Investment Banking</strong> programs with an <strong>83.33 project rating</strong> and a Founder's Letter of Recommendation.</li>
+              <li>Participated in <strong>Hacktide at Anokha 2026</strong> (13th National Level Techfest, Amrita Coimbatore, Jan 2026) and built <strong>GUARDIAN</strong> &amp; <strong>Telco Churn</strong> ML projects.</li>
             </ul>
           </article>
 
-          <article class="project-card" data-category="wrangling">
-            <div class="project-top">
-              <span class="tag">Formats</span>
-              <span class="project-year">Lab 01</span>
-            </div>
-            <h3>CSV vs JSON vs XML &amp; Pandas</h3>
-            <p>
-              Side-by-side comparison parsing identical student datasets with Python's standard
-              libraries (<code>csv</code>, <code>json</code>, <code>xml.etree.ElementTree</code>)
-              versus Pandas, including nested JSON flattening with <code>json_normalize()</code>.
-            </p>
-            <ul class="tech-list">
-              <li>Python</li>
-              <li>Pandas</li>
-              <li>ElementTree</li>
+          <article class="ch" data-year="2023" data-range="2023 — 2028" data-index="03 / 05">
+            <p class="ch__date">2023 — 2028</p>
+            <h3 class="ch__t">Integrated MSc in Data Science</h3>
+            <p class="ch__org">Amrita Vishwa Vidyapeetham, Coimbatore</p>
+            <ul class="ch__list">
+              <li>Core foundations in Python, R, SQL, statistics, data wrangling (CSV/JSON/XML vs Pandas), visualization (Matplotlib, Seaborn, Tableau), and machine learning.</li>
+              <li>Built coursework labs across MongoDB, Cassandra, MySQL/AWS starters, sentiment analysis, spam detection, and earned <strong>Data Analytics Using MS Excel</strong> certification.</li>
             </ul>
           </article>
 
-          <article class="project-card" data-category="wrangling">
-            <div class="project-top">
-              <span class="tag">Cleaning</span>
-              <span class="project-year">Lab 02</span>
-            </div>
-            <h3>Synthetic Employee Wrangling</h3>
-            <p>
-              Generates 30 employee records across CSV, JSON, and XML with injected missing
-              salaries and ratings plus multi-value skill lists to benchmark schema fidelity and
-              missing-value cleanup.
-            </p>
-            <ul class="tech-list">
-              <li>CSV/JSON/XML</li>
-              <li>NumPy</li>
-              <li>Data Quality</li>
+          <article class="ch" data-year="2022" data-range="2022 — 2023" data-index="04 / 05">
+            <p class="ch__date">2022 — 2023</p>
+            <h3 class="ch__t">Senior Secondary (12th)</h3>
+            <p class="ch__org">Kendriya Vidyalaya, Karaikudi</p>
+            <ul class="ch__list">
+              <li>Completed senior secondary studies with a strong analytical and mathematical grounding heading into Data Science.</li>
             </ul>
           </article>
 
-          <article class="project-card" data-category="wrangling">
-            <div class="project-top">
-              <span class="tag">Benchmark</span>
-              <span class="project-year">Lab 03</span>
-            </div>
-            <h3>Real-World Dataset Benchmark</h3>
-            <p>
-              Applies native Python and Pandas ingestion pipelines to messy public datasets
-              (WHO &amp; UNICEF tables) to compare inferred dtypes, empty-string handling, and
-              tabular coercion.
-            </p>
-            <ul class="tech-list">
-              <li>WHO / UNICEF</li>
-              <li>dtype Audit</li>
-              <li>ETL</li>
-            </ul>
-          </article>
-
-          <article class="project-card" data-category="data">
-            <div class="project-top">
-              <span class="tag">DB &amp; NLP</span>
-              <span class="project-year">Coursework</span>
-            </div>
-            <h3>Databases &amp; Text Pipelines</h3>
-            <p>
-              Hands-on labs covering MongoDB and Cassandra NoSQL modeling, Python–MySQL &amp; AWS
-              database starters, and unstructured text preprocessing for sentiment analysis and
-              spam detection.
-            </p>
-            <ul class="tech-list">
-              <li>MongoDB</li>
-              <li>Cassandra</li>
-              <li>MySQL</li>
-              <li>NLP</li>
+          <article class="ch" data-year="2020" data-range="2020 — 2021" data-index="05 / 05">
+            <p class="ch__date">2020 — 2021</p>
+            <h3 class="ch__t">Secondary (10th)</h3>
+            <p class="ch__org">Kendriya Vidyalaya, Karaikudi</p>
+            <ul class="ch__list">
+              <li>Built early fundamentals in problem solving, computing, and structured analytical thinking.</li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="explorer" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
+    <!-- 5. Skills, Certifications & Activities -->
+    <section id="skills" class="skills-sec">
+      <div class="shell">
+        <div class="section-bar">
           <div>
-            <p class="eyebrow">Interactive Preview</p>
-            <h2>Same Record, Four Representations</h2>
-          </div>
-          <p class="section-note">
-            Toggle between raw serialization formats and the parsed tabular view used in Lab 01.
-          </p>
-        </div>
-
-        <div class="explorer-panel">
-          <div class="explorer-tabs" role="tablist" aria-label="Data format">
-            <button class="format-tab active" type="button" data-format="table" role="tab" aria-selected="true">Parsed Table</button>
-            <button class="format-tab" type="button" data-format="csv" role="tab" aria-selected="false">CSV</button>
-            <button class="format-tab" type="button" data-format="json" role="tab" aria-selected="false">JSON</button>
-            <button class="format-tab" type="button" data-format="xml" role="tab" aria-selected="false">XML</button>
-          </div>
-          <div class="explorer-body" id="explorer-output" aria-live="polite"></div>
-          <p class="explorer-caption" id="explorer-caption"></p>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Capabilities &amp; Credentials</p>
-            <h2>Skills, Certifications &amp; Activities</h2>
+            <p class="eyebrow"><span class="dot-ind"></span>Capabilities &amp; Credentials</p>
+            <h2 class="sec-h2">Toolkit, certificates &amp; highlights</h2>
           </div>
         </div>
 
-        <div class="two-col">
-          <div class="panel-card">
-            <h3>Technical &amp; Soft Skills</h3>
-            <dl class="skills-list">
-              <div>
-                <dt>Programming Languages</dt>
-                <dd>Python, R, SQL</dd>
-              </div>
-              <div>
-                <dt>Data Analysis</dt>
-                <dd>Excel, Pandas, NumPy</dd>
-              </div>
-              <div>
-                <dt>Data Visualization</dt>
-                <dd>Matplotlib, Seaborn, Tableau</dd>
-              </div>
-              <div>
-                <dt>Machine Learning</dt>
-                <dd>Basics, Regression, XGBoost, Anomaly Detection</dd>
-              </div>
-              <div>
-                <dt>Version Control</dt>
-                <dd>Git, GitHub (Basics)</dd>
-              </div>
-              <div>
-                <dt>Soft Skills</dt>
-                <dd>Analytical Thinking, Problem Solving, Team Collaboration</dd>
-              </div>
+        <div class="bento-2">
+          <div class="info-card">
+            <h3 class="info-card__h">Technical &amp; Soft Skills</h3>
+            <dl class="skills-dl skills-dl--grid">
+              <div><dt>Languages</dt><dd>Python, R, SQL</dd></div>
+              <div><dt>Data Analysis</dt><dd>Excel, Pandas, NumPy</dd></div>
+              <div><dt>Visualization</dt><dd>Matplotlib, Seaborn, Tableau</dd></div>
+              <div><dt>Machine Learning</dt><dd>Regression, XGBoost, Anomaly Detection</dd></div>
+              <div><dt>Cloud &amp; Tools</dt><dd>Cloud Computing (NPTEL Elite), Git, GitHub</dd></div>
+              <div><dt>Soft Skills</dt><dd>Analytical Thinking, Problem Solving, Collaboration</dd></div>
             </dl>
           </div>
 
-          <div class="stack-col">
-            <div class="panel-card">
-              <h3>Certifications</h3>
-              <ul class="clean-list">
-                <li><strong>Data Analytics Using MS Excel</strong> — Amrita Vishwa Vidyapeetham</li>
-                <li><strong>Equity Markets Analyst</strong> — Finlatics</li>
-                <li><strong>Investment Banking Analyst</strong> — Finlatics</li>
-              </ul>
-            </div>
-
-            <div class="panel-card">
-              <h3>Activities</h3>
-              <p class="activity-title"><strong>24-Hour Hackathon Participant (Hacktide)</strong></p>
-              <p class="activity-desc">
-                Participated in a team-based hackathon; contributed to idea discussion, solution
-                planning, and time-bound execution.
+          <div class="info-card info-card--split">
+            <div>
+              <h3 class="info-card__h">Activities &amp; Recognition</h3>
+              <p class="activity-t">Hacktide — Anokha 2026 (Amrita Coimbatore)</p>
+              <p class="activity-d">
+                Participated in the 13th National Level Techfest hackathon (Jan 7–9, 2026),
+                contributing to idea framing, planning, and time-bound execution. Also recognized
+                with a <strong>Founder's Letter of Recommendation</strong> from Finlatics.
               </p>
             </div>
+            <div class="profile-links">
+              <a href="https://github.com/Sriii27" target="_blank" rel="noopener noreferrer">github.com/Sriii27 <span>↗</span></a>
+              <a href="https://linkedin.com/in/sriram" target="_blank" rel="noopener noreferrer">linkedin.com/in/sriram <span>↗</span></a>
+              <a href="mailto:mrsriram2k05@gmail.com">mrsriram2k05@gmail.com <span>↗</span></a>
+              <a href="assets/Sriram_D_Resume.docx" download="Sriram_D_Resume.docx">Download Resume (DOCX) <span>↓</span></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications & Credentials Showcase -->
+        <div class="certs-block" id="certificates">
+          <div class="section-bar">
+            <div>
+              <p class="eyebrow"><span class="dot-ind"></span>Verified Credentials</p>
+              <h2 class="sec-h2">Certificates &amp; simulations</h2>
+            </div>
+            <div class="filter-group" role="tablist" aria-label="Filter certificates">
+              <button class="cert-filter is-active" type="button" data-cert-filter="all" role="tab" aria-selected="true">All (10)</button>
+              <button class="cert-filter" type="button" data-cert-filter="data" role="tab" aria-selected="false">Cloud &amp; Data (3)</button>
+              <button class="cert-filter" type="button" data-cert-filter="finance" role="tab" aria-selected="false">Finance (4)</button>
+              <button class="cert-filter" type="button" data-cert-filter="tools" role="tab" aria-selected="false">Risk &amp; Tools (2)</button>
+              <button class="cert-filter" type="button" data-cert-filter="hackathon" role="tab" aria-selected="false">Hackathon (1)</button>
+            </div>
+          </div>
+
+          <div class="cert-grid" id="cert-grid">
+            <article class="c-card" data-cert="data" data-accent="navy">
+              <div class="p-card__top">
+                <span class="p-tag">Elite</span>
+                <span class="p-num">Jul–Oct 2026</span>
+              </div>
+              <h3>Cloud Computing</h3>
+              <p class="c-issuer">NPTEL · IIT Kharagpur (SWAYAM)</p>
+              <p class="c-desc">12-week online certification with <strong>61% consolidated score</strong> (21.25/25 assignments, 39/75 proctored exam · 4 credits).</p>
+              <a class="p-link" href="assets/certificates/nptel-cloud-computing.pdf" target="_blank" rel="noopener noreferrer">View PDF ↗</a>
+            </article>
+
+            <article class="c-card" data-cert="data" data-accent="navy">
+              <div class="p-card__top">
+                <span class="p-tag">Simulation</span>
+                <span class="p-num">May 2026</span>
+              </div>
+              <h3>Data Science Job Simulation</h3>
+              <p class="c-issuer">British Airways · Forage</p>
+              <p class="c-desc">Completed practical tasks in modeling Heathrow Terminal 3 lounge eligibility and predicting customer buying behaviour.</p>
+              <a class="p-link" href="assets/certificates/british-airways-data-science.pdf" target="_blank" rel="noopener noreferrer">View PDF ↗</a>
+            </article>
+
+            <article class="c-card" data-cert="data" data-accent="navy">
+              <div class="p-card__top">
+                <span class="p-tag">Simulation</span>
+                <span class="p-num">Mar 2026</span>
+              </div>
+              <h3>Data Analytics Job Simulation</h3>
+              <p class="c-issuer">Deloitte · Forage</p>
+              <p class="c-desc">Completed practical tasks covering real-world data analysis and forensic technology investigation workflows.</p>
+              <a class="p-link" href="assets/certificates/deloitte-data-analytics.pdf" target="_blank" rel="noopener noreferrer">View PDF ↗</a>
+            </article>
+
+            <article class="c-card" data-cert="tools" data-accent="sage">
+              <div class="p-card__top">
+                <span class="p-tag">Simulation</span>
+                <span class="p-num">Mar 2026</span>
+              </div>
+              <h3>Technology Risk Virtual Simulation</h3>
+              <p class="c-issuer">EY · Forage</p>
+              <p class="c-desc">Hands-on simulation covering technology risk fundamentals, stakeholder probing questions, teamwork, and reporting.</p>
+              <a class="p-link" href="assets/certificates/ey-technology-risk.pdf" target="_blank" rel="noopener noreferrer">View PDF ↗</a>
+            </article>
+
+            <article class="c-card" data-cert="finance" data-accent="terra">
+              <div class="p-card__top">
+                <span class="p-tag">Finance</span>
+                <span class="p-num">Nov 2025–Feb 2026</span>
+              </div>
+              <h3>Equity Markets Analyst</h3>
+              <p class="c-issuer">Finlatics · Experience Program</p>
+              <p class="c-desc">Completed equity research and live-market analysis program. Credential: <code>FM-937089385b95e2e7</code>.</p>
+              <a class="p-link" href="assets/certificates/finlatics-equity-markets.pdf" target="_blank" rel="noopener noreferrer">View PDF ↗</a>
+            </article>
+
+            <article class="c-card" data-cert="finance" data-accent="terra">
+              <div class="p-card__top">
+                <span class="p-tag">Finance</span>
+                <span class="p-num">Nov 2025–Feb 2026</span>
+              </div>
+              <h3>Investment Banking Analyst</h3>
+              <p class="c-issuer">Finlatics · Experience Program</p>
+              <p class="c-desc">Completed investment banking analysis &amp; valuation program. Credential: <code>IBEP-937089fb8dad0017</code>.</p>
+              <a class="p-link" href="assets/certificates/finlatics-investment-banking.pdf" target="_blank" rel="noopener noreferrer">View PDF ↗</a>
+            </article>
+
+            <article class="c-card" data-cert="finance" data-accent="terra">
+              <div class="p-card__top">
+                <span class="p-tag">Score · 83.33</span>
+                <span class="p-num">2026</span>
+              </div>
+              <h3>Financial Market Project Report</h3>
+              <p class="c-issuer">Finlatics · Research Projects</p>
+              <p class="c-desc">Porter's 5 Forces (<strong>81.82</strong>), Portfolio Restructuring &amp; Rebalancing (<strong>86.36</strong>), Strategic Fund Positioning (<strong>81.82</strong>).</p>
+              <a class="p-link" href="assets/certificates/finlatics-project-report.pdf" target="_blank" rel="noopener noreferrer">View PDF ↗</a>
+            </article>
+
+            <article class="c-card" data-cert="finance" data-accent="terra">
+              <div class="p-card__top">
+                <span class="p-tag">LOR</span>
+                <span class="p-num">2026</span>
+              </div>
+              <h3>Letter of Recommendation</h3>
+              <p class="c-issuer">Nisant Mohta · Founder, Finlatics</p>
+              <p class="c-desc">Endorsement recognizing Sriram's discipline, equity research depth, and real-time market strategy execution.</p>
+              <a class="p-link" href="assets/certificates/finlatics-lor.pdf" target="_blank" rel="noopener noreferrer">View PDF ↗</a>
+            </article>
+
+            <article class="c-card" data-cert="hackathon" data-accent="plum">
+              <div class="p-card__top">
+                <span class="p-tag">Hackathon</span>
+                <span class="p-num">Jan 2026</span>
+              </div>
+              <h3>Hacktide — Anokha 2026</h3>
+              <p class="c-issuer">Amrita Vishwa Vidyapeetham, Coimbatore</p>
+              <p class="c-desc">Certificate of Participation at the 13th National Level Techfest held on Jan 7–9, 2026.</p>
+              <a class="p-link" href="assets/certificates/anokha-hacktide-2026.pdf" target="_blank" rel="noopener noreferrer">View PDF ↗</a>
+            </article>
+
+            <article class="c-card" data-cert="tools" data-accent="sage">
+              <div class="p-card__top">
+                <span class="p-tag">Course</span>
+                <span class="p-num">Sep–Dec 2024</span>
+              </div>
+              <h3>Data Analytics using MS Excel</h3>
+              <p class="c-issuer">CIR · Amrita Vishwa Vidyapeetham</p>
+              <p class="c-desc">Certificate course offered by Corporate and Industry Relations (CIR), Coimbatore campus.</p>
+              <a class="p-link" href="assets/certificates/amrita-ms-excel.pdf" target="_blank" rel="noopener noreferrer">View PDF ↗</a>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="education" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Academic Background</p>
-            <h2>Education</h2>
-          </div>
-        </div>
-
-        <div class="edu-list">
-          <article class="edu-item">
-            <div>
-              <h3>Integrated MSc in Data Science</h3>
-              <p>Amrita Vishwa Vidyapeetham, Coimbatore</p>
-            </div>
-            <span class="edu-date">2023 – 2028</span>
-          </article>
-          <article class="edu-item">
-            <div>
-              <h3>Senior Secondary (12th)</h3>
-              <p>Kendriya Vidyalaya, Karaikudi</p>
-            </div>
-            <span class="edu-date">2022 – 2023</span>
-          </article>
-          <article class="edu-item">
-            <div>
-              <h3>Secondary (10th)</h3>
-              <p>Kendriya Vidyalaya, Karaikudi</p>
-            </div>
-            <span class="edu-date">2020 – 2021</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="deployments" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Data Wrangling Course Assignment</p>
-            <h2>23-Platform Deployment Tracker</h2>
-          </div>
-          <div class="filter-group" role="tablist" aria-label="Filter platforms">
-            <button class="platform-filter active" type="button" data-track="all" role="tab" aria-selected="true">All (23)</button>
-            <button class="platform-filter" type="button" data-track="static" role="tab" aria-selected="false">Static (8)</button>
-            <button class="platform-filter" type="button" data-track="visual" role="tab" aria-selected="false">Drag &amp; Drop (9)</button>
-            <button class="platform-filter" type="button" data-track="fullstack" role="tab" aria-selected="false">Full-Stack (6)</button>
-          </div>
-        </div>
-
-        <div class="platform-grid" id="platform-grid"></div>
-      </div>
-    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>Built by <strong>Sriram D</strong> · Integrated MSc in Data Science</p>
-      <div class="footer-links">
-        <a href="https://github.com/sriii27" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://linkedin.com/in/sriram" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="mailto:mrsriram2k05@gmail.com">Email</a>
-        <a href="#top" class="back-top">Top ↑</a>
+  <!-- 5. Rounded-Top Deep Footer CTA -->
+  <footer id="contact-footer" class="sf">
+    <div class="shell">
+      <div class="sf__cta">
+        <p class="sf__eye"><span class="live-dot"></span>AVAILABLE FOR NEW WORK &amp; INTERNSHIPS</p>
+        <h2 class="sf__h">
+          <span>Need data turned clear?</span>
+          <span class="sf__h-dim">Let's make it happen.</span>
+        </h2>
+        <p class="sf__desc">
+          Open to ML, Data Science &amp; Analytics internships, research collaborations, and
+          real-world AI systems.
+        </p>
+        <div class="cta-row">
+          <button type="button" class="btn btn--primary" data-open-contact>
+            <span>Get in touch</span>
+            <span class="btn__badge" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none">
+                <path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+          <a href="#works" class="btn btn--outline">See my work</a>
+        </div>
+      </div>
+
+      <div class="sf__dir">
+        <div>
+          <p class="sf__col-h">WORK</p>
+          <div class="sf__work-grid">
+            <button type="button" class="sf__link-btn" data-open-door="ml">Predictive ML</button>
+            <button type="button" class="sf__link-btn" data-open-door="agentic">Agentic AI</button>
+            <button type="button" class="sf__link-btn" data-open-door="data">DB &amp; NLP</button>
+            <button type="button" class="sf__link-btn" data-open-door="finance">Analytics</button>
+          </div>
+        </div>
+        <div>
+          <p class="sf__col-h">NAVIGATE</p>
+          <div class="sf__col-links">
+            <a href="#home">Home</a>
+            <a href="#about">My story</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">All projects</a>
+          </div>
+        </div>
+        <div>
+          <p class="sf__col-h">STATUS</p>
+          <div class="sf__col-links sf__status">
+            <span><span class="live-dot"></span>Available for internships</span>
+            <span>Karaikudi / Coimbatore, India</span>
+            <span id="footer-time">Local time — IST</span>
+            <a href="mailto:mrsriram2k05@gmail.com">mrsriram2k05@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sf__bottom">
+        <p>© 2026 Sriram D · Integrated MSc in Data Science</p>
+        <div class="sf__bottom-links">
+          <a href="https://github.com/Sriii27" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/sriram" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="assets/Sriram_D_Resume.docx" download="Sriram_D_Resume.docx">Resume ↓</a>
+          <a href="#home" class="sf__top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
       </div>
     </div>
   </footer>
+
+  <!-- Custom Floating Cursor Pill over Doors -->
+  <div class="cursor-pill" id="cursor-pill" aria-hidden="true">Click to enter</div>
+
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" class="fab-top" id="fab-top" aria-label="Back to top">
+    <svg viewBox="0 0 16 16" width="16" height="16" fill="none">
+      <path d="M8 12.5v-9M4 7l4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <!-- Cinematic Doorway Zoom Portal -->
+  <div class="door-portal" id="door-portal" aria-hidden="true"></div>
+
+  <!-- Full-Screen Interior Room Experience -->
+  <div class="room-view" id="room-modal" role="dialog" aria-modal="true" aria-labelledby="room-title" hidden>
+    <div class="room-view__glow" aria-hidden="true"></div>
+    <div class="room-view__inner">
+      <div class="room-topbar">
+        <button type="button" class="room-nav-btn" data-close-modal="room-modal" aria-label="Exit room back to hallway">
+          <span aria-hidden="true">←</span>
+          <span>Back to hallway</span>
+        </button>
+        <span class="room-pos" id="room-pos">ROOM 01 OF 04</span>
+        <button type="button" class="room-nav-btn" id="next-room-btn">
+          <span>Next room</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <header class="room-hero">
+        <p class="eyebrow" id="room-eyebrow"><span class="dot-ind"></span>Room 01</p>
+        <h2 class="room-hero__title" id="room-title">Predictive ML</h2>
+        <p class="room-lead" id="room-lead"></p>
+        <ul class="room-highlights" id="room-highlights"></ul>
+      </header>
+
+      <div class="room-projects" id="room-projects"></div>
+
+      <div class="room-foot">
+        <span class="room-accent-dot" id="room-accent-dot"></span>
+        <span id="room-count"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D Holographic Ability Card Dialog -->
+  <div class="ability-scrim" id="ability-modal" role="dialog" aria-modal="true" aria-label="Sriram D Ability Card" hidden>
+    <canvas class="ember-canvas" id="ember-canvas" aria-hidden="true"></canvas>
+    <div class="ability-topbar">
+      <span class="ability-label">SRIRAM D · ABILITY CARD</span>
+      <button type="button" class="modal-close" id="close-ability" aria-label="Close ability card">× Close</button>
+    </div>
+
+    <div class="tcg-stage" id="tcg-stage">
+      <div class="tcg-card" id="tcg-card">
+        <!-- Front Face -->
+        <div class="tcg-face tcg-front">
+          <div class="tcg-glare" id="tcg-glare"></div>
+          <div class="tcg-frame">
+            <div class="tcg-head">
+              <span class="tcg-rarity">DATA SCIENCE · MSc</span>
+              <span class="tcg-hp">2026</span>
+            </div>
+            <div class="tcg-portrait">
+              <img
+                src="assets/sriram-gta-portrait.jpg"
+                alt="Stylized portrait of Sriram D"
+                class="tcg-portrait__img"
+              >
+              <span class="tcg-role-strip">DATA SCIENCE · ML &amp; ANALYTICS</span>
+            </div>
+            <div class="tcg-name">Sriram D</div>
+            <div class="tcg-sub">Amrita Vishwa Vidyapeetham</div>
+            <ul class="tcg-stats">
+              <li><span>Python / Pandas</span><span class="diamonds">◆◆◆◆◆</span></li>
+              <li><span>SQL &amp; NoSQL</span><span class="diamonds">◆◆◆◆◇</span></li>
+              <li><span>XGBoost / ML</span><span class="diamonds">◆◆◆◆◇</span></li>
+              <li><span>Viz &amp; Tableau</span><span class="diamonds">◆◆◆◆◇</span></li>
+              <li><span>Finance Analytics</span><span class="diamonds">◆◆◆◆◆</span></li>
+            </ul>
+            <div class="tcg-meta">
+              <div><small>BASED</small><span>India</span></div>
+              <div><small>WORKS</small><span>8+ Projects</span></div>
+              <div><small>EXP</small><span>Ex-Intern</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Back Face -->
+        <div class="tcg-face tcg-back">
+          <div class="tcg-frame tcg-frame--back">
+            <p class="tcg-rarity">BACK · PROFILE</p>
+            <h3>Turning messy data into clear systems.</h3>
+            <p class="tcg-bio">
+              Previously interned as an ML &amp; Analytics Intern at Factorized Technology Solutions,
+              building anomaly detection ensembles and LLM-powered production analytics.
+            </p>
+            <div class="tcg-badges">
+              <span>Python</span><span>R</span><span>SQL</span><span>FastAPI</span>
+              <span>React</span><span>MySQL</span><span>MongoDB</span><span>XGBoost</span>
+            </div>
+            <div class="tcg-certs">
+              <small>CERTIFICATIONS (10)</small>
+              <p>NPTEL Cloud (Elite) · BA, Deloitte &amp; EY · Finlatics (83.33 + LOR) · Anokha Hacktide · MS Excel</p>
+            </div>
+            <div class="tcg-meta">
+              <div><small>GITHUB</small><span>Sriii27</span></div>
+              <div><small>RESUME</small><a href="assets/Sriram_D_Resume.docx" download="Sriram_D_Resume.docx" style="color:#f3e0bb;text-decoration:underline;text-underline-offset:2px;font-size:0.78rem;font-weight:600;">Download ↓</a></div>
+              <div><small>STATUS</small><span>Open</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ability-hint">
+      HOVER TO TILT · DRAG TO ROTATE · DOUBLE-CLICK TO FLIP
+      <button type="button" class="flip-btn-mini" id="flip-card-btn">Flip card</button>
+    </div>
+  </div>
+
+  <!-- Multi-Step Contact / Get in Touch Modal -->
+  <div class="modal-scrim" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow"><span class="dot-ind"></span>Get in touch</p>
+          <h2 class="modal-title" id="contact-title">Tell me what you're building.</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="contact-modal" aria-label="Close contact form">× Close</button>
+      </div>
+
+      <div class="step-meta">
+        <span id="step-label">1 of 4</span>
+        <div class="step-track"><span id="step-fill" style="width:25%"></span></div>
+      </div>
+
+      <form id="contact-form">
+        <!-- Step 1 -->
+        <div class="form-step is-active" data-step="1">
+          <p class="step-q">What brings you here today?</p>
+          <div class="opt-grid">
+            <label class="opt-card"><input type="radio" name="reason" value="ML / Data Science Internship" checked><span>ML / Data Science Internship</span><small>Summer, semester, or full-time roles</small></label>
+            <label class="opt-card"><input type="radio" name="reason" value="Data Wrangling & Analytics Project"><span>Data Wrangling &amp; Analytics</span><small>Cleaning, ETL pipelines, dashboards</small></label>
+            <label class="opt-card"><input type="radio" name="reason" value="Hackathon / Research Collaboration"><span>Hackathon or Collaboration</span><small>Joint builds, papers, or competitions</small></label>
+            <label class="opt-card"><input type="radio" name="reason" value="Just saying hello"><span>Just saying hello</span><small>Feedback or connecting on LinkedIn</small></label>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="form-step" data-step="2">
+          <p class="step-q">Which focus area fits best?</p>
+          <div class="opt-grid">
+            <label class="opt-card"><input type="radio" name="focus" value="Predictive ML & Anomaly Detection" checked><span>Predictive ML &amp; Anomaly Detection</span><small>XGBoost, Isolation Forest, SHAP</small></label>
+            <label class="opt-card"><input type="radio" name="focus" value="Python / SQL Data Wrangling"><span>Python / SQL Data Wrangling</span><small>CSV, JSON, XML &amp; Pandas ETL</small></label>
+            <label class="opt-card"><input type="radio" name="focus" value="Full-Stack Analytics App"><span>Full-Stack Analytics App</span><small>React, FastAPI, MySQL, dashboards</small></label>
+            <label class="opt-card"><input type="radio" name="focus" value="Financial / Business Analytics"><span>Financial / Business Analytics</span><small>Excel, Tableau, equity analysis</small></label>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="form-step" data-step="3">
+          <p class="step-q">Share a quick note &amp; your details.</p>
+          <div class="field-stack">
+            <label class="field">
+              <span>Your name</span>
+              <input type="text" name="sender_name" placeholder="Alex Kumar">
+            </label>
+            <label class="field">
+              <span>Your email</span>
+              <input type="email" name="sender_email" placeholder="alex@company.com">
+            </label>
+            <label class="field">
+              <span>Message</span>
+              <textarea name="sender_msg" rows="3" placeholder="Tell me about the dataset, role, or timeline..."></textarea>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="form-step" data-step="4">
+          <p class="step-q">Ready to send to Sriram.</p>
+          <div class="summary-box" id="contact-summary"></div>
+          <div class="summary-actions">
+            <a href="mailto:mrsriram2k05@gmail.com" class="btn btn--primary" id="mailto-launch">
+              <span>Open email draft</span>
+              <span class="btn__badge" aria-hidden="true">↗</span>
+            </a>
+            <button type="button" class="btn btn--outline" id="copy-email-btn">Copy mrsriram2k05@gmail.com</button>
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn-text" id="prev-step" hidden>← Back</button>
+          <span class="reply-note" id="reply-note">Usually replies within 24 hours · IST</span>
+          <button type="button" class="btn btn--primary" id="next-step">
+            <span>Next</span>
+            <span class="btn__badge" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Miniature Easter-Egg Companions Layer -->
+  <div class="fun-stage" id="fun-stage" aria-hidden="false">
+    <!-- 1. Mini Spider-Man swinging from top-left web -->
+    <div class="spidey-rig" id="spidey-rig">
+      <div class="spidey-web" id="spidey-web"></div>
+      <button type="button" class="mini-hero spidey-btn" id="spidey-btn" aria-label="Click mini Spider-Man">
+        <svg viewBox="0 0 64 76" width="46" height="54" aria-hidden="true">
+          <!-- Arms holding web / swinging -->
+          <path d="M22 24 C14 14 18 4 28 6" stroke="#b33131" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          <path d="M42 24 C50 18 52 28 48 36" stroke="#b33131" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          <!-- Legs tucked heroically -->
+          <path d="M25 46 L17 60 L25 69" stroke="#28426e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M39 46 L48 56 L42 68" stroke="#28426e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Boots -->
+          <path d="M23 64 L25 69" stroke="#b33131" stroke-width="6.4" stroke-linecap="round"/>
+          <path d="M44 63 L42 68" stroke="#b33131" stroke-width="6.4" stroke-linecap="round"/>
+          <!-- Torso -->
+          <ellipse cx="32" cy="36" rx="11" ry="13" fill="#28426e"/>
+          <path d="M24 27 Q32 23 40 27 L38 40 Q32 37 26 40 Z" fill="#b33131"/>
+          <!-- Tiny chest spider -->
+          <circle cx="32" cy="33" r="2.2" fill="#181818"/>
+          <path d="M29 31 L35 35 M35 31 L29 35" stroke="#181818" stroke-width="1"/>
+          <!-- Head -->
+          <ellipse cx="32" cy="18" rx="10.5" ry="11.5" fill="#b33131" stroke="#6d1c1c" stroke-width="1"/>
+          <!-- Web lines on mask -->
+          <path d="M32 7 V29 M22 18 H42 M25 10 Q32 16 39 10 M25 25 Q32 21 39 25" stroke="#5e1919" stroke-width="0.9" fill="none" opacity="0.7"/>
+          <!-- Expressive eyes -->
+          <path d="M24 15 Q28 14 31 19 Q26 22 24 15 Z" fill="#f7f5f2" stroke="#1a1818" stroke-width="1.3"/>
+          <path d="M40 15 Q36 14 33 19 Q38 22 40 15 Z" fill="#f7f5f2" stroke="#1a1818" stroke-width="1.3"/>
+        </svg>
+        <span class="mini-bubble" id="spidey-bubble" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <!-- 2. Mini Iron Man cruising with repulsor glow -->
+    <div class="ironman-rig" id="ironman-rig">
+      <button type="button" class="mini-hero ironman-btn" id="ironman-btn" aria-label="Click mini Iron Man">
+        <svg viewBox="0 0 128 70" width="82" height="45" aria-hidden="true">
+          <defs>
+            <linearGradient id="imRed" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#e04338"/>
+              <stop offset="52%" stop-color="#a8201e"/>
+              <stop offset="100%" stop-color="#611011"/>
+            </linearGradient>
+            <linearGradient id="imGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffe08a"/>
+              <stop offset="55%" stop-color="#d49e3a"/>
+              <stop offset="100%" stop-color="#875d1b"/>
+            </linearGradient>
+            <linearGradient id="imFlame" x1="100%" y1="50%" x2="0%" y2="50%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="35%" stop-color="#8ceeff"/>
+              <stop offset="100%" stop-color="#1ca7e8" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Dual boot repulsor jet cones -->
+          <polygon class="repulsor-flame" points="28,39 2,44 26,47" fill="url(#imFlame)"/>
+          <polygon class="repulsor-flame" points="32,48 6,54 31,55" fill="url(#imFlame)"/>
+
+          <!-- Trailing palm repulsor glow -->
+          <circle class="repulsor-flame" cx="50" cy="49" r="5" fill="#9cf2ff" opacity="0.65"/>
+          <circle cx="50" cy="49" r="2.3" fill="#ffffff"/>
+
+          <!-- Far leg (crimson + gold thigh plate + boot) -->
+          <path d="M58 34 L39 40 L27 42 L26 48 L41 47 L60 40 Z" fill="url(#imRed)" stroke="#240b0c" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M50 36 L41 39 L40 45 L49 43 Z" fill="url(#imGold)" stroke="#240b0c" stroke-width="0.9"/>
+
+          <!-- Near leg (slightly bent dynamically) -->
+          <path d="M62 39 L45 45 L30 48 L30 55 L46 53 L64 45 Z" fill="url(#imRed)" stroke="#240b0c" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M55 41 L46 44 L46 51 L55 48 Z" fill="url(#imGold)" stroke="#240b0c" stroke-width="0.9"/>
+          <!-- Boot gold cuff -->
+          <path d="M32 48 L35 47.5 L35 54 L32 54.5 Z" fill="url(#imGold)"/>
+
+          <!-- Back arm reaching forward (superhero flight pose!) -->
+          <path d="M84 21 L106 16 L116 14 L117 19 L106 22 L84 27 Z" fill="url(#imRed)" stroke="#240b0c" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M97 17.5 L105 16 L106 21 L98 23 Z" fill="url(#imGold)"/>
+
+          <!-- Muscular sculpted torso -->
+          <path d="M60 32 C68 25 80 18 93 19 L96 31 C86 38 74 42 62 42 Z" fill="url(#imRed)" stroke="#240b0c" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- Gold ab / rib armor panel -->
+          <path d="M69 30 L81 26 L83 34 L70 39 Z" fill="url(#imGold)" stroke="#240b0c" stroke-width="0.9"/>
+          <!-- Pectoral plate bevel -->
+          <path d="M79 21 L92 21 L93 29 L81 30 Z" fill="#c93026" stroke="#240b0c" stroke-width="1"/>
+          <!-- Iconic glowing Arc Reactor -->
+          <circle cx="88" cy="26" r="4.1" fill="#46d4ff" stroke="#163c4d" stroke-width="1.2"/>
+          <circle cx="88" cy="26" r="2.2" fill="#e9fbff"/>
+
+          <!-- Front arm swept back with palm repulsor stabilizer -->
+          <path d="M81 29 L67 39 L52 46 L50 51 L69 44 L86 33 Z" fill="url(#imRed)" stroke="#240b0c" stroke-width="1.4" stroke-linejoin="round"/>
+          <!-- Gold pauldron / shoulder cap -->
+          <ellipse cx="83" cy="28" rx="6" ry="5" fill="url(#imGold)" stroke="#240b0c" stroke-width="1.1"/>
+          <!-- Gold forearm accent -->
+          <path d="M66 39 L59 42.5 L61 46.5 L68 43 Z" fill="url(#imGold)" stroke="#240b0c" stroke-width="0.8"/>
+
+          <!-- Iconic sculpted Iron Man Helmet -->
+          <g transform="translate(100, 21) rotate(12)">
+            <!-- Red helmet shell -->
+            <path d="M-11 -9 C-9 -14 2 -15 8 -10 C12 -6 12 3 9 8 C5 12 -5 12 -10 8 C-13 4 -13 -3 -11 -9 Z" fill="url(#imRed)" stroke="#240b0c" stroke-width="1.5"/>
+            <!-- Iconic angled Gold Faceplate -->
+            <path d="M-3 -9 L6 -8 C10 -5 11 2 8 7 C5 10 -1 10 -4 7 L-5 2 L-2 1 L-4 -4 Z" fill="url(#imGold)" stroke="#240b0c" stroke-width="1.1" stroke-linejoin="round"/>
+            <!-- Chin / jaw slit -->
+            <path d="M-1 6.2 L6.5 5.4" stroke="#3d1e0a" stroke-width="1.1" stroke-linecap="round"/>
+            <!-- Fierce brow line -->
+            <path d="M-2 -3.2 L3.5 -2.2 L8 -3" stroke="#5c280a" stroke-width="1.1" fill="none"/>
+            <!-- Glowing cyan eye slits -->
+            <path d="M-1.5 -1.4 L2.2 -0.6 L1.8 0.9 L-1.8 0.3 Z" fill="#e6fcff"/>
+            <path d="M4.6 -0.8 L8.1 -1.5 L8.1 0.1 L4.8 0.8 Z" fill="#e6fcff"/>
+            <!-- Ear bolt circle -->
+            <circle cx="-7.5" cy="1" r="2.1" fill="url(#imGold)" stroke="#240b0c" stroke-width="0.8"/>
+          </g>
+        </svg>
+        <span class="mini-bubble" id="ironman-bubble" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <!-- 3. Mini Harry Potter on Broomstick + Golden Snitch -->
+    <div class="potter-rig" id="potter-rig">
+      <button type="button" class="snitch" id="snitch-btn" aria-label="Catch the Golden Snitch">
+        <span class="snitch__wing snitch__wing--l"></span>
+        <span class="snitch__ball"></span>
+        <span class="snitch__wing snitch__wing--r"></span>
+      </button>
+      <button type="button" class="mini-hero potter-btn" id="potter-btn" aria-label="Click mini Harry Potter">
+        <span class="lumos-halo" aria-hidden="true"></span>
+        <svg viewBox="0 0 92 64" width="64" height="45" aria-hidden="true">
+          <!-- Broomstick handle & bristles -->
+          <path d="M12 46 L76 34" stroke="#6d4728" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M14 45 L2 40 L6 47 L2 52 L16 49 Z" fill="#b78a4a"/>
+          <path d="M16 44 L17 50" stroke="#422a16" stroke-width="1.5"/>
+          <!-- Flowing Gryffindor scarf -->
+          <path class="scarf-tail" d="M40 27 Q26 24 14 31 Q22 33 34 31" stroke="#8f242c" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+          <path class="scarf-tail" d="M25 27 L27 32 M18 29 L20 33" stroke="#e4c28f" stroke-width="1.8"/>
+          <!-- Dark cloak -->
+          <path d="M35 42 C36 28 45 23 54 27 L58 38 L34 45 Z" fill="#232024" stroke="#110f12" stroke-width="1"/>
+          <!-- Head + messy dark hair -->
+          <circle cx="52" cy="18" r="9.5" fill="#f0cbb0"/>
+          <path d="M42 18 C41 8 53 4 61 11 C63 14 60 15 58 14 C55 12 49 12 46 15 C44 17 43 20 42 18 Z" fill="#1c191a"/>
+          <!-- Round glasses -->
+          <circle cx="51" cy="19" r="3.1" fill="none" stroke="#1c191a" stroke-width="1.2"/>
+          <circle cx="58" cy="19" r="3.1" fill="none" stroke="#1c191a" stroke-width="1.2"/>
+          <path d="M54.1 19 H54.9" stroke="#1c191a" stroke-width="1.1"/>
+          <circle cx="51.2" cy="19" r="1" fill="#1c191a"/>
+          <circle cx="58.2" cy="19" r="1" fill="#1c191a"/>
+          <!-- Tiny lightning scar -->
+          <path d="M55 11.5 L53.5 13.8 L55.2 14 L53.8 16" stroke="#c94b3b" stroke-width="0.9" fill="none"/>
+          <!-- Wand hand + golden tip -->
+          <path d="M56 30 L68 26" stroke="#232024" stroke-width="4" stroke-linecap="round"/>
+          <path d="M68 26 L78 21" stroke="#6b4423" stroke-width="1.6" stroke-linecap="round"/>
+          <circle class="wand-spark" cx="79" cy="20.5" r="2.6" fill="#ffe7a6"/>
+        </svg>
+        <span class="mini-bubble" id="potter-bubble" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <!-- Floating particle trail layer -->
+    <div class="fun-particles" id="fun-particles" aria-hidden="true"></div>
+  </div>
+
+  <!-- Compact Fun Mode Toggle Pill (bottom-left) -->
+  <button type="button" class="fun-toggle" id="fun-toggle" aria-pressed="true" title="Toggle mini flying characters">
+    <span class="fun-toggle__dot" aria-hidden="true"></span>
+    <span id="fun-toggle-label">Fun mode: ON</span>
+  </button>
+
+  <!-- Full-screen Canvas for Portrait Disintegration & Firework Blast -->
+  <canvas class="portrait-fx-canvas" id="portrait-fx-canvas" aria-hidden="true"></canvas>
 
   <script src="script.js"></script>
 </body>
