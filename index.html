@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sriram D — Data Science &amp; Wrangling Portfolio</title>
+  <meta name="description" content="Portfolio of Sriram D, Integrated MSc in Data Science student — ML &amp; Analytics Intern, data wrangling projects, database-driven apps, and multi-platform web deployments.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">SD</span>
+        <span>Sriram D</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#explorer">Format Lab</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#deployments">Deployments</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Integrated MSc in Data Science · Amrita Vishwa Vidyapeetham</p>
+          <h1>Turning messy data into clear, actionable systems.</h1>
+          <p class="lead">
+            I'm <strong>Sriram D</strong>, a Data Science undergraduate with strong foundations in
+            Python, SQL, and data analysis. I enjoy wrangling real-world datasets, building
+            database-driven applications, visualizing insights, and exploring machine learning and
+            financial data analysis.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <a href="mailto:mrsriram2k05@gmail.com" class="btn btn-secondary">Get in Touch</a>
+          </div>
+          <div class="contact-links" aria-label="Contact and profiles">
+            <a href="https://github.com/sriii27" target="_blank" rel="noopener noreferrer">github.com/sriii27 ↗</a>
+            <a href="https://linkedin.com/in/sriram" target="_blank" rel="noopener noreferrer">linkedin.com/in/sriram ↗</a>
+            <a href="mailto:mrsriram2k05@gmail.com">mrsriram2k05@gmail.com</a>
+            <span class="location-tag">Karaikudi, India</span>
+          </div>
+          <dl class="hero-meta">
+            <div>
+              <dt>Current Role</dt>
+              <dd>ML &amp; Analytics Intern</dd>
+            </div>
+            <div>
+              <dt>Education</dt>
+              <dd>Integrated MSc · 2023–2028</dd>
+            </div>
+            <div>
+              <dt>Hosting Assignment</dt>
+              <dd><span id="deployed-count">0</span> / 23 Live</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-card" aria-label="Sample data wrangling snippet">
+          <div class="card-bar">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="card-title">wrangle_pipeline.py</span>
+          </div>
+          <pre class="code-block"><code><span class="tok-kw">import</span> pandas <span class="tok-kw">as</span> pd
+
+<span class="tok-cmt"># 1. Ingest semi-structured records</span>
+df = pd.json_normalize(raw_records)
+
+<span class="tok-cmt"># 2. Clean numeric &amp; missing fields</span>
+df[<span class="tok-str">"salary"</span>] = pd.to_numeric(df[<span class="tok-str">"salary"</span>])
+df[<span class="tok-str">"skills"</span>] = df[<span class="tok-str">"skills"</span>].fillna(<span class="tok-str">""</span>)
+
+<span class="tok-cmt"># 3. Export analysis-ready dataset</span>
+clean = df.dropna(subset=[<span class="tok-str">"rating"</span>])
+clean.to_csv(<span class="tok-str">"employees_clean.csv"</span>, index=<span class="tok-kw">False</span>)</code></pre>
+          <div class="card-footer">
+            <span class="status-pill">Static Build · Zero Dependencies</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Experience</p>
+            <h2>Hands-on Engineering &amp; Analytics</h2>
+          </div>
+        </div>
+
+        <article class="exp-card">
+          <div class="exp-header">
+            <div>
+              <h3>ML &amp; Analytics Intern</h3>
+              <p class="exp-org">Factorized Technology Solutions Pvt. Ltd.</p>
+            </div>
+            <span class="exp-date">June 2026 – Present</span>
+          </div>
+          <ul class="exp-list">
+            <li>
+              Built the <strong>Smart Manufacturing Analytics Platform</strong> — a full-stack
+              AI-powered web app (React, FastAPI, MySQL) with real-time OEE monitoring, role-based
+              access, PDF report generation, and CSV exports.
+            </li>
+            <li>
+              Implemented a three-algorithm anomaly detection ensemble (Rolling Z-Score + IQR +
+              Isolation Forest) and <strong>VERA</strong>, an AI chat assistant powered by Groq LLM
+              for natural language queries over production data.
+            </li>
+          </ul>
+          <ul class="tech-list">
+            <li>React</li>
+            <li>FastAPI</li>
+            <li>MySQL</li>
+            <li>Isolation Forest</li>
+            <li>Groq LLM</li>
+            <li>CSV / PDF Exports</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Selected Work</p>
+            <h2>Projects &amp; Data Wrangling Labs</h2>
+          </div>
+          <div class="filter-group" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn" type="button" data-filter="ml" role="tab" aria-selected="false">ML &amp; Apps</button>
+            <button class="filter-btn" type="button" data-filter="wrangling" role="tab" aria-selected="false">Wrangling</button>
+            <button class="filter-btn" type="button" data-filter="data" role="tab" aria-selected="false">DB &amp; NLP</button>
+          </div>
+        </div>
+
+        <div class="project-grid" id="project-grid">
+          <article class="project-card" data-category="ml">
+            <div class="project-top">
+              <span class="tag">ML &amp; App</span>
+              <span class="project-year">Featured</span>
+            </div>
+            <h3>GUARDIAN — Smart Maintenance System</h3>
+            <p>
+              End-to-end ML pipeline predicting industrial machine failures with 95%+ confidence
+              using XGBoost, handling 99:1 class imbalance via <code>scale_pos_weight</code> tuning.
+              Deployed with real-time risk scoring, SHAP explainability, fleet dashboard, and PDF
+              report generation.
+            </p>
+            <ul class="tech-list">
+              <li>Python</li>
+              <li>XGBoost</li>
+              <li>Streamlit</li>
+              <li>SHAP</li>
+            </ul>
+          </article>
+
+          <article class="project-card" data-category="ml">
+            <div class="project-top">
+              <span class="tag">Analytics</span>
+              <span class="project-year">Project</span>
+            </div>
+            <h3>Insurance Charges Prediction</h3>
+            <p>
+              Built a regression model to predict insurance charges using age, BMI, and smoking
+              status, evaluated with R² score and MSE. Paired with exploratory data analysis and
+              visualization using Pandas and Excel.
+            </p>
+            <ul class="tech-list">
+              <li>Python</li>
+              <li>Pandas</li>
+              <li>Excel</li>
+              <li>Regression</li>
+            </ul>
+          </article>
+
+          <article class="project-card" data-category="wrangling">
+            <div class="project-top">
+              <span class="tag">Formats</span>
+              <span class="project-year">Lab 01</span>
+            </div>
+            <h3>CSV vs JSON vs XML &amp; Pandas</h3>
+            <p>
+              Side-by-side comparison parsing identical student datasets with Python's standard
+              libraries (<code>csv</code>, <code>json</code>, <code>xml.etree.ElementTree</code>)
+              versus Pandas, including nested JSON flattening with <code>json_normalize()</code>.
+            </p>
+            <ul class="tech-list">
+              <li>Python</li>
+              <li>Pandas</li>
+              <li>ElementTree</li>
+            </ul>
+          </article>
+
+          <article class="project-card" data-category="wrangling">
+            <div class="project-top">
+              <span class="tag">Cleaning</span>
+              <span class="project-year">Lab 02</span>
+            </div>
+            <h3>Synthetic Employee Wrangling</h3>
+            <p>
+              Generates 30 employee records across CSV, JSON, and XML with injected missing
+              salaries and ratings plus multi-value skill lists to benchmark schema fidelity and
+              missing-value cleanup.
+            </p>
+            <ul class="tech-list">
+              <li>CSV/JSON/XML</li>
+              <li>NumPy</li>
+              <li>Data Quality</li>
+            </ul>
+          </article>
+
+          <article class="project-card" data-category="wrangling">
+            <div class="project-top">
+              <span class="tag">Benchmark</span>
+              <span class="project-year">Lab 03</span>
+            </div>
+            <h3>Real-World Dataset Benchmark</h3>
+            <p>
+              Applies native Python and Pandas ingestion pipelines to messy public datasets
+              (WHO &amp; UNICEF tables) to compare inferred dtypes, empty-string handling, and
+              tabular coercion.
+            </p>
+            <ul class="tech-list">
+              <li>WHO / UNICEF</li>
+              <li>dtype Audit</li>
+              <li>ETL</li>
+            </ul>
+          </article>
+
+          <article class="project-card" data-category="data">
+            <div class="project-top">
+              <span class="tag">DB &amp; NLP</span>
+              <span class="project-year">Coursework</span>
+            </div>
+            <h3>Databases &amp; Text Pipelines</h3>
+            <p>
+              Hands-on labs covering MongoDB and Cassandra NoSQL modeling, Python–MySQL &amp; AWS
+              database starters, and unstructured text preprocessing for sentiment analysis and
+              spam detection.
+            </p>
+            <ul class="tech-list">
+              <li>MongoDB</li>
+              <li>Cassandra</li>
+              <li>MySQL</li>
+              <li>NLP</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="explorer" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Interactive Preview</p>
+            <h2>Same Record, Four Representations</h2>
+          </div>
+          <p class="section-note">
+            Toggle between raw serialization formats and the parsed tabular view used in Lab 01.
+          </p>
+        </div>
+
+        <div class="explorer-panel">
+          <div class="explorer-tabs" role="tablist" aria-label="Data format">
+            <button class="format-tab active" type="button" data-format="table" role="tab" aria-selected="true">Parsed Table</button>
+            <button class="format-tab" type="button" data-format="csv" role="tab" aria-selected="false">CSV</button>
+            <button class="format-tab" type="button" data-format="json" role="tab" aria-selected="false">JSON</button>
+            <button class="format-tab" type="button" data-format="xml" role="tab" aria-selected="false">XML</button>
+          </div>
+          <div class="explorer-body" id="explorer-output" aria-live="polite"></div>
+          <p class="explorer-caption" id="explorer-caption"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Capabilities &amp; Credentials</p>
+            <h2>Skills, Certifications &amp; Activities</h2>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel-card">
+            <h3>Technical &amp; Soft Skills</h3>
+            <dl class="skills-list">
+              <div>
+                <dt>Programming Languages</dt>
+                <dd>Python, R, SQL</dd>
+              </div>
+              <div>
+                <dt>Data Analysis</dt>
+                <dd>Excel, Pandas, NumPy</dd>
+              </div>
+              <div>
+                <dt>Data Visualization</dt>
+                <dd>Matplotlib, Seaborn, Tableau</dd>
+              </div>
+              <div>
+                <dt>Machine Learning</dt>
+                <dd>Basics, Regression, XGBoost, Anomaly Detection</dd>
+              </div>
+              <div>
+                <dt>Version Control</dt>
+                <dd>Git, GitHub (Basics)</dd>
+              </div>
+              <div>
+                <dt>Soft Skills</dt>
+                <dd>Analytical Thinking, Problem Solving, Team Collaboration</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="stack-col">
+            <div class="panel-card">
+              <h3>Certifications</h3>
+              <ul class="clean-list">
+                <li><strong>Data Analytics Using MS Excel</strong> — Amrita Vishwa Vidyapeetham</li>
+                <li><strong>Equity Markets Analyst</strong> — Finlatics</li>
+                <li><strong>Investment Banking Analyst</strong> — Finlatics</li>
+              </ul>
+            </div>
+
+            <div class="panel-card">
+              <h3>Activities</h3>
+              <p class="activity-title"><strong>24-Hour Hackathon Participant (Hacktide)</strong></p>
+              <p class="activity-desc">
+                Participated in a team-based hackathon; contributed to idea discussion, solution
+                planning, and time-bound execution.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Academic Background</p>
+            <h2>Education</h2>
+          </div>
+        </div>
+
+        <div class="edu-list">
+          <article class="edu-item">
+            <div>
+              <h3>Integrated MSc in Data Science</h3>
+              <p>Amrita Vishwa Vidyapeetham, Coimbatore</p>
+            </div>
+            <span class="edu-date">2023 – 2028</span>
+          </article>
+          <article class="edu-item">
+            <div>
+              <h3>Senior Secondary (12th)</h3>
+              <p>Kendriya Vidyalaya, Karaikudi</p>
+            </div>
+            <span class="edu-date">2022 – 2023</span>
+          </article>
+          <article class="edu-item">
+            <div>
+              <h3>Secondary (10th)</h3>
+              <p>Kendriya Vidyalaya, Karaikudi</p>
+            </div>
+            <span class="edu-date">2020 – 2021</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="deployments" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Data Wrangling Course Assignment</p>
+            <h2>23-Platform Deployment Tracker</h2>
+          </div>
+          <div class="filter-group" role="tablist" aria-label="Filter platforms">
+            <button class="platform-filter active" type="button" data-track="all" role="tab" aria-selected="true">All (23)</button>
+            <button class="platform-filter" type="button" data-track="static" role="tab" aria-selected="false">Static (8)</button>
+            <button class="platform-filter" type="button" data-track="visual" role="tab" aria-selected="false">Drag &amp; Drop (9)</button>
+            <button class="platform-filter" type="button" data-track="fullstack" role="tab" aria-selected="false">Full-Stack (6)</button>
+          </div>
+        </div>
+
+        <div class="platform-grid" id="platform-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Built by <strong>Sriram D</strong> · Integrated MSc in Data Science</p>
+      <div class="footer-links">
+        <a href="https://github.com/sriii27" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/sriram" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:mrsriram2k05@gmail.com">Email</a>
+        <a href="#top" class="back-top">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
