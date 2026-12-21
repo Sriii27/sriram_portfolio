@@ -2,7 +2,8 @@
 
 Personal portfolio website for **Sriram D** (Integrated MSc in Data Science, Amrita Vishwa Vidyapeetham), featuring a warm charcoal/bone editorial design with interactive sections and zero build dependencies.
 
-## Live Site
+## Live Sites
+- **Vercel:** https://sriramportfolio-mocha.vercel.app/
 - **GitHub Pages:** https://sriii27.github.io/sriram_portfolio/
 
 ## Highlights
