@@ -1197,21 +1197,21 @@ if (potterBtn && potterRig) {
     const dx = e.clientX - potterLastX;
     const dy = e.clientY - potterLastY;
     if (Math.hypot(dx, dy) > 3) potterMoved = true;
-    potterX = e.clientX - 32;
-    potterY = e.clientY - 22;
+    potterX = e.clientX - 45;
+    potterY = e.clientY - 30;
     potterVx = dx * 0.65;
     potterVy = dy * 0.65;
     potterLastX = e.clientX;
     potterLastY = e.clientY;
-    spawnSpark(potterX + 52, potterY + 26, "#f3d79e", 5);
+    spawnSpark(potterX + 74, potterY + 34, "#f3d79e", 5);
   });
   function releasePotter() {
     if (!potterDragging) return;
     potterDragging = false;
     if (!potterMoved) {
       potterBtn.classList.add("is-lumos");
-      spawnRing(potterX + 20, potterY + 18, "#ffe7a6");
-      sparkBurst(potterX + 20, potterY + 18, "#f3d79e", 10);
+      spawnRing(potterX + 8, potterY + 14, "#ffe7a6");
+      sparkBurst(potterX + 8, potterY + 14, "#f3d79e", 10);
       setTimeout(() => potterBtn.classList.remove("is-lumos"), 1200);
       showQuip(potterBubble, potterLines);
     }
@@ -1291,7 +1291,7 @@ function animateCompanions() {
       potterRig.style.transform = `translate3d(${potterX.toFixed(1)}px, ${potterY.toFixed(1)}px, 0) scaleX(-1) rotate(${potterTilt.toFixed(1)}deg)`;
     }
     if (trailTick % 6 === 0 && potterX > 10 && potterX < w - 10) {
-      spawnSpark(potterX + 54, potterY + 26 + (Math.random() - 0.5) * 8, "#f3d79e", 4);
+      spawnSpark(potterX + 76, potterY + 42 + (Math.random() - 0.5) * 8, "#f3d79e", 4);
     }
   } else if (ironmanRig && potterRig) {
     ironmanRig.style.transform = `translate3d(${Math.max(80, w - 140)}px, 110px, 0)`;
